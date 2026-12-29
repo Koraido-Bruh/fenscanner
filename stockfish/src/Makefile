@@ -619,25 +619,27 @@ ifeq ($(COMP),ndk)
 		endif
 	endif
 	ifeq ($(arch),armv8)
-  		CXX=clang++
-  		CXXFLAGS += -target aarch64-linux-android29
-  		CXXFLAGS += --sysroot=$(ANDROID_NDK_ROOT)/toolchains/llvm/prebuilt/linux-x86_64/sysroot
- 		ifneq ($(shell which aarch64-linux-android29-strip 2>/dev/null),)
- 			STRIP=aarch64-linux-android29-strip
- 		else
- 			STRIP=llvm-strip
- 		endif
- 	endif
-	ifeq ($(arch),x86_64)
-  		CXX=clang++
-  		CXXFLAGS += -target x86_64-linux-android29
-  		CXXFLAGS += --sysroot=$(ANDROID_NDK_ROOT)/toolchains/llvm/prebuilt/linux-x86_64/sysroot
- 		ifneq ($(shell which x86_64-linux-android29-strip 2>/dev/null),)
- 			STRIP=x86_64-linux-android29-strip
- 		else
- 			STRIP=llvm-strip
- 		endif
- 	endif
+   		CXX=clang++
+   		CXXFLAGS += -target aarch64-linux-android29
+   		CXXFLAGS += --sysroot=$(ANDROID_NDK_ROOT)/toolchains/llvm/prebuilt/linux-x86_64/sysroot
+   		CXXFLAGS += -isystem $(ANDROID_NDK_ROOT)/sysroot/usr/include/c++/v1
+  		ifneq ($(shell which aarch64-linux-android29-strip 2>/dev/null),)
+  			STRIP=aarch64-linux-android29-strip
+  		else
+  			STRIP=llvm-strip
+  		endif
+  	endif
+  	ifeq ($(arch),x86_64)
+   		CXX=clang++
+   		CXXFLAGS += -target x86_64-linux-android29
+   		CXXFLAGS += --sysroot=$(ANDROID_NDK_ROOT)/toolchains/llvm/prebuilt/linux-x86_64/sysroot
+   		CXXFLAGS += -isystem $(ANDROID_NDK_ROOT)/sysroot/usr/include/c++/v1
+  		ifneq ($(shell which x86_64-linux-android29-strip 2>/dev/null),)
+  			STRIP=x86_64-linux-android29-strip
+  		else
+  			STRIP=llvm-strip
+  		endif
+  	endif
 	OBJCOPY=llvm-objcopy
 	LDFLAGS += -static-libstdc++
 endif
