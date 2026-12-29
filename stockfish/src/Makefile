@@ -605,7 +605,7 @@ ifeq ($(TARGET_KERNEL),Darwin)
 	XCRUN = xcrun
 endif
 
-# To cross-compile for Android, use NDK version r27c or later.
+# To cross-compile for Android, use NDK version r26b or later.
 ifeq ($(COMP),ndk)
 	CXXFLAGS += -stdlib=libc++
 	comp=clang
@@ -619,7 +619,8 @@ ifeq ($(COMP),ndk)
 		endif
 	endif
 	ifeq ($(arch),armv8)
-		CXX=aarch64-linux-android29-clang++
+		CXX=aarch64-linux-android-clang++
+		CXXFLAGS += -target aarch64-linux-android29
 		ifneq ($(shell which aarch64-linux-android-strip 2>/dev/null),)
 			STRIP=aarch64-linux-android-strip
 		else
@@ -627,7 +628,8 @@ ifeq ($(COMP),ndk)
 		endif
 	endif
 	ifeq ($(arch),x86_64)
-		CXX=x86_64-linux-android29-clang++
+		CXX=x86_64-linux-android-clang++
+		CXXFLAGS += -target x86_64-linux-android29
 		ifneq ($(shell which x86_64-linux-android-strip 2>/dev/null),)
 			STRIP=x86_64-linux-android-strip
 		else
