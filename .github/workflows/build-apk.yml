@@ -1,0 +1,23 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Stockfish
+        run: |
+          f=app/src/main/jniLibs/arm64-v8a/libstockfish.so
+          test -f $f || { echo "Нет файла $f"; exit 1; }
+          file $f | grep -q "ARM aarch64" || { echo "Это не ARM64 ELF"; exit 1; }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - run: gradle :app:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FenScanner-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
