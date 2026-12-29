@@ -1,17 +1,17 @@
 plugins {
-    id ""com.android.application""
-    id ""com.chaquo.python""
+    id "com.android.application"
+    id "com.chaquo.python"
 }
 android {
-    namespace ""com.fenscanner""
+    namespace "com.fenscanner"
     compileSdk 35
     defaultConfig {
-        applicationId ""com.fenscanner""
+        applicationId "com.fenscanner"
         minSdk 26
         targetSdk 34
         versionCode 1
-        versionName ""1.0""
-        ndk { abiFilters ""arm64-v8a"" }
+        versionName "1.0"
+        ndk { abiFilters "arm64-v8a" }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -20,17 +20,17 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
-            keepDebugSymbols += ""**/libstockfish.so""
+            keepDebugSymbols += "**/libstockfish.so"
         }
     }
 }
 chaquopy {
     defaultConfig {
-        version = ""3.10""
+        version = "3.10"
         pip {
-            install ""numpy""
-            install ""opencv-python-headless==4.5.1.48""
-            install ""chess==1.10.0""
+            install "numpy"
+            install "opencv-python-headless==4.5.1.48"
+            install "chess==1.10.0"
         }
     }
 }
