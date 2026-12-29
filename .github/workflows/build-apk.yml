@@ -16,7 +16,7 @@ jobs:
       - name: Build Stockfish for arm64-v8a
         run: |
           cd stockfish/src
-          make ARCH=arm64 COMP=ndk build -j$(nproc)
+          make ARCH=arm64-universal COMP=ndk build -j$(nproc)
           mkdir -p ../../app/src/main/jniLibs/arm64-v8a
           cp stockfish ../../app/src/main/jniLibs/arm64-v8a/libstockfish.so
           cd ../..
